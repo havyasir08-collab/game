@@ -1,0 +1,184 @@
+/* ==========================================
+   RETRO DODGE & CATCH — Global Styles
+   ========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #0a0a0f;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-family: 'Press Start 2P', monospace;
+    overflow: hidden;
+}
+
+/* Subtle animated star-field background */
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+        radial-gradient(1px 1px at 20% 30%, rgba(255,255,255,0.3) 0%, transparent 100%),
+        radial-gradient(1px 1px at 60% 70%, rgba(255,255,255,0.2) 0%, transparent 100%),
+        radial-gradient(1px 1px at 80% 20%, rgba(255,255,255,0.25) 0%, transparent 100%),
+        radial-gradient(1px 1px at 40% 80%, rgba(255,255,255,0.15) 0%, transparent 100%),
+        radial-gradient(1px 1px at 90% 50%, rgba(255,255,255,0.2) 0%, transparent 100%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* ==========================================
+   GAME CONTAINER
+   ========================================== */
+
+#game-container {
+    position: relative;
+    width: 500px;
+    height: 700px;
+    border: 3px solid #00ffcc;
+    box-shadow:
+        0 0 20px rgba(0, 255, 204, 0.5),
+        0 0 60px rgba(0, 255, 204, 0.15),
+        inset 0 0 30px rgba(0, 0, 0, 0.8);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+/* The canvas is the game world */
+#gameCanvas {
+    display: block;
+    background: #0d0d1a;
+    image-rendering: pixelated;
+}
+
+/* ==========================================
+   UI LAYER (overlays the canvas)
+   ========================================== */
+
+#ui-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none; /* let clicks fall through to canvas unless on buttons */
+    z-index: 10;
+}
+
+/* ==========================================
+   HUD — score & health
+   ========================================== */
+
+#hud {
+    display: flex;
+    justify-content: space-between;
+    padding: 14px 18px;
+    background: rgba(0, 0, 0, 0.6);
+    border-bottom: 2px solid rgba(0, 255, 204, 0.3);
+}
+
+.stat {
+    font-size: 10px;
+    color: #00ffcc;
+    letter-spacing: 1px;
+    text-shadow: 0 0 8px rgba(0, 255, 204, 0.8);
+}
+
+.stat span {
+    color: #ffffff;
+}
+
+/* ==========================================
+   OVERLAY SCREENS (Start & Game Over)
+   ========================================== */
+
+#start-screen,
+#game-over-screen {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    background: rgba(10, 10, 20, 0.88);
+    backdrop-filter: blur(2px);
+    pointer-events: all; /* capture clicks on buttons */
+    animation: fadeIn 0.4s ease;
+}
+
+#start-screen h1,
+#game-over-screen h1 {
+    font-size: 26px;
+    color: #00ffcc;
+    text-shadow: 0 0 12px rgba(0, 255, 204, 0.8), 0 0 30px rgba(0, 255, 204, 0.4);
+    animation: flicker 3s infinite;
+    letter-spacing: 2px;
+}
+
+#game-over-screen h1 {
+    color: #ff4466;
+    text-shadow: 0 0 12px rgba(255, 60, 90, 0.9), 0 0 30px rgba(255, 60, 90, 0.4);
+}
+
+#start-screen p,
+#game-over-screen p {
+    font-size: 9px;
+    color: #aaaacc;
+    line-height: 1.8;
+    text-align: center;
+}
+
+.coin-color { color: #ffd700; text-shadow: 0 0 6px rgba(255,215,0,0.8); }
+.obs-color  { color: #ff4466; text-shadow: 0 0 6px rgba(255,68,102,0.8); }
+
+/* Neon buttons */
+#start-btn,
+#restart-btn {
+    margin-top: 10px;
+    padding: 12px 28px;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 11px;
+    color: #0a0a0f;
+    background: #00ffcc;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    pointer-events: all;
+    box-shadow: 0 0 14px rgba(0, 255, 204, 0.6);
+    transition: transform 0.1s, box-shadow 0.2s;
+}
+
+#start-btn:hover,
+#restart-btn:hover {
+    transform: scale(1.06);
+    box-shadow: 0 0 28px rgba(0, 255, 204, 0.9);
+}
+
+#start-btn:active,
+#restart-btn:active {
+    transform: scale(0.97);
+}
+
+/* Utility */
+.hidden { display: none !important; }
+
+/* ==========================================
+   KEYFRAME ANIMATIONS
+   ========================================== */
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-12px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes flicker {
+    0%, 95%, 100% { opacity: 1; }
+    96%            { opacity: 0.6; }
+    97%            { opacity: 1; }
+    98%            { opacity: 0.4; }
+    99%            { opacity: 0.9; }
+}
